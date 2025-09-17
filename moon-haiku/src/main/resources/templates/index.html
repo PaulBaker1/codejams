@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${title}">Moon Haiku</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    :root{--ink:#e6e9f0;--moon:#dfe6ff;--purple1:#0b0e16;--purple2:#17162a;--accent:#a6b3ff;}
+    *{box-sizing:border-box}
+    body{
+      margin:0;color:var(--ink);font-family:system-ui,Segoe UI,Roboto;
+      display:flex;align-items:center;justify-content:center;min-height:100vh;
+      background: radial-gradient(1200px 600px at 70% 10%, #2a2760 0%, rgba(42,39,96,0.0) 60%),
+                  linear-gradient(180deg, #1a1630 0%, #0b0e16 100%);
+    }
+    .card{
+      max-width:640px;width:92%;text-align:center;padding:32px 28px;border-radius:16px;
+      background:linear-gradient(180deg, #13182a 0%, #0f1422 100%);
+      box-shadow:0 10px 40px rgba(0,0,0,.45), 0 0 40px rgba(166,179,255,.08);
+      border:1px solid rgba(166,179,255,.15)
+    }
+    .title{font-size:28px;margin:0 0 12px 0;letter-spacing:.5px;text-shadow:0 0 12px rgba(223,230,255,.25)}
+    .haiku{line-height:1.9;font-size:20px;margin:18px 0}
+    .moonline{color:var(--moon)}
+    .btn{
+      margin-top:18px;padding:10px 18px;border-radius:10px;border:1px solid #3a4466;
+      background:#1a2140;color:var(--ink);cursor:pointer;transition:transform .06s ease;
+      box-shadow:0 0 0 rgba(166,179,255,0)
+    }
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .hint{margin-top:10px;font-size:12px;color:#b7bdd6;opacity:.8}
+    .button-group{margin-top:16px}
+    .button-group form{display:inline-block;margin:0 6px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">🌙 Moon Haiku</h1>
+    <div class="haiku">
+      <div class="moonline" th:text="${line1}">Moonlight on the lake,</div>
+      <div th:text="${line2}">Silent ripples tell a tale,</div>
+      <div th:text="${line3}">Dreams drift with the stars.</div>
+    </div>
+    <div class="button-group">
+        <form id="randomForm" th:action="@{/random}" method="post">
+            <button id="newBtn" class="btn" type="submit">New Haiku</button>
+        </form>
+        <form id="aiForm" th:action="@{/ai-haiku}" method="post">
+            <button id="aiBtn" class="btn" type="submit" title="Generate with AI"> 
+                <span id="aiText">AI Haiku</span>
+                <span id="spinner" style="display:none;margin-left:8xp">⏳</span>
+            </button>
+        </form>
+    </div>
+
+    <div class="hint" th:if="${note != null}" th:text="${note}">AI unavailable — showing a random haiku.</div>
+    <div class="hint" th:if="${ai == true}">AI generated — tinyllama</div>
+    <div class="hint">Tip: press <strong>R</strong> to draw another</div>
+  </main>
+  <script>
+    const rf=document.getElementById('randomForm'), nb=document.getElementById('newBtn');
+    const af=document.getElementById('aiForm'), ab=document.getElementById('aiBtn');
+    const sp=document.getElementById('spinner');
+    rf.addEventListener('submit',()=>{ nb.disabled=true; });
+    af.addEventListener('submit',()=>{ ab.disabled=true; sp.style.display='inline'; });
+    window.addEventListener('keydown',(e)=> { if ((e.key ||'').toLowerCase()=== 'r'){ rf.submit(); }});
+  </script>
+</body>
+</html>
